@@ -1,6 +1,6 @@
 // Datos del negocio: cambia esto para cada barbería.
 export default {
-  nombre: 'BarbeiaApp',
+  nombre: 'BarberiaApp',
   lema: 'Tu corte, a tu hora',
   telefono: '600000000',
   direccion: 'Calle de ejemplo, 1',
