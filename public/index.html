@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Barbería · Reserva online</title><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<header><strong class="nombre"></strong>
+<nav><a href="#servicios">Servicios</a><a href="#reservar">Reservar</a><a href="#resenas">Reseñas</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a></nav></header>
+<section class="banner"><h1 id="lema"></h1><p>Cada 10 cortes, 1 gratis.</p><a class="boton" href="#reservar">Reservar cita</a></section>
+<section id="servicios"><h2>Servicios y precios</h2><div class="rejilla" id="lista-servicios">Cargando…</div></section>
+<section id="reservar"><h2>Reserva tu cita</h2>
+<form class="caja" id="reserva">
+  <div class="rejilla">
+    <label>Servicio<select name="servicioId" required></select></label>
+    <label>Barbero<select name="barberoId" required></select></label>
+    <label>Día<input type="date" name="fecha" required></label>
+  </div>
+  <div class="horas" id="horas"></div>
+  <div class="rejilla">
+    <label>Nombre<input name="nombre" required maxlength="60" autocomplete="name"></label>
+    <label>Teléfono<input name="telefono" type="tel" required autocomplete="tel"></label>
+  </div>
+  <label class="casilla"><input type="checkbox" required>He leído y acepto el tratamiento de mis datos para gestionar la cita.</label>
+  <label class="casilla"><input type="checkbox" name="consiente">Quiero que me recordéis por WhatsApp cuándo me toca pelarme (opcional).</label>
+  <button>Confirmar reserva</button>
+  <div id="resultado" role="status"></div>
+</form></section>
+<section id="resenas"><h2>Reseñas</h2><p class="suave">Reseñas de ejemplo para la demo.</p><div class="rejilla" id="lista-resenas"></div></section>
+<section id="galeria"><h2>Galería</h2><div class="rejilla" id="fotos"></div></section>
+<section id="contacto"><h2>Contacto</h2><div class="rejilla">
+<div><p id="direccion"></p><p id="horario"></p><p><a id="tel"></a></p><p><a id="mapa" target="_blank" rel="noopener">Ver en el mapa</a></p></div>
+<form class="caja" id="form-contacto">
+  <label>Nombre<input name="nombre" required maxlength="60"></label>
+  <label>Teléfono<input name="telefono" type="tel" required></label>
+  <label>Mensaje<textarea name="mensaje" rows="3" required maxlength="600"></textarea></label>
+  <label class="casilla"><input type="checkbox" required>Acepto que uséis estos datos para responderme.</label>
+  <button>Enviar</button><p id="enviado" role="status"></p>
+</form></div></section>
+<footer><section class="suave">Demo · <a href="panel.html">Acceso barberos</a></section></footer>
+
+<a class="boton flotante izq" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+<button class="flotante" id="abrir-chat">¿Te ayudo?</button>
+<div class="caja" id="chat" hidden>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="horas" id="rapidas"></div>
+  <form id="preguntar"><input name="q" placeholder="Escribe tu duda…" autocomplete="off" aria-label="Tu pregunta"></form>
+</div>
+<script type="module" src="web.js"></script>
+</body></html>

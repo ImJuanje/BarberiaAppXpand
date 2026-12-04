@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Mi cita</title><link rel="stylesheet" href="estilo.css"></head>
+<body><main style="max-width:520px"><h1>Mi cita</h1><div class="caja" id="datos">Cargando…</div>
+<div class="caja" id="cambios" hidden><h3>Cambiar de hora</h3><label>Nuevo día<input type="date" id="fecha"></label><div class="horas" id="horas"></div><button class="mal" id="cancelar">Cancelar cita</button></div>
+<p id="aviso" role="status"></p><p><a href="./">Volver a la web</a></p></main>
+<script type="module">
+import { $, esc, api, fechaBonita } from './comun.js';
+const token = new URLSearchParams(location.search).get('t');
+let c;
+async function pintar() {
+  c = await api('verCita', { token });
+  $('#datos').innerHTML = `<h3>${esc(fechaBonita(c.fecha))}, ${c.hora}</h3><p>${esc(c.servicio)} con ${esc(c.barbero)}</p><p class="suave">Estado: ${esc(c.estado)}</p>`;
+  $('#cambios').hidden = !c.editable;
+}
+const fallo = e => $('#aviso').textContent = e.message;
+$('#fecha').min = new Date().toLocaleDateString('sv-SE');
+$('#fecha').onchange = async () => {
+  try {
+    const r = await api('huecos', { barberoId: c.barberoId, servicioId: c.servicioId, fecha: $('#fecha').value });
+    $('#horas').innerHTML = r.huecos.map(h => `<button class="sec">${h}</button>`).join('') || 'Sin huecos ese día.';
+  } catch (e) { fallo(e); }
+};
+$('#horas').onclick = async e => {
+  if (e.target.tagName !== 'BUTTON' || !confirm(`¿Mover la cita a las ${e.target.textContent}?`)) return;
+  try { await api('cambiarCita', { token, fecha: $('#fecha').value, hora: e.target.textContent }); await pintar(); $('#horas').innerHTML = ''; $('#aviso').textContent = 'Cita cambiada.'; } catch (err) { fallo(err); }
+};
+$('#cancelar').onclick = async () => {
+  if (!confirm('¿Seguro que quieres cancelar?')) return;
+  try { await api('cancelarCita', { token }); await pintar(); $('#aviso').textContent = 'Cita cancelada.'; } catch (e) { fallo(e); }
+};
+pintar().catch(e => $('#datos').textContent = e.message);
+</script></body></html>

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Panel del barbero</title><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<main id="login" style="max-width:380px"><h1>Panel del barbero</h1><form class="caja"><label>Clave<input type="password" name="clave" required autocomplete="current-password"></label><button>Entrar</button><p id="error" role="alert"></p></form></main>
+<div id="app" hidden>
+<header><strong>Panel</strong><nav id="pestanas">
+<button class="sec" data-v="agenda">Calendario</button><button class="sec" data-v="clientes">Clientes</button><button class="sec" data-v="avisos">Avisos</button><button class="sec" data-v="barberos">Barberos</button><button class="sec" data-v="resumen">Resumen</button><button class="sec" data-v="mensajes">Mensajes</button><button class="sec" id="salir">Salir</button></nav></header>
+<main id="vista"></main></div>
+<dialog id="dlg"></dialog>
+<script type="module" src="panel.js"></script>
+</body></html>

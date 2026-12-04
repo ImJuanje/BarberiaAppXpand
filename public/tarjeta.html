@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Mi tarjeta</title><link rel="stylesheet" href="estilo.css"></head>
+<body><main style="max-width:420px;text-align:center"><div class="caja" id="tarjeta">Cargando…</div>
+<p class="suave">Enseña este código a tu barbero.</p><div id="qr"></div>
+<label class="casilla" style="justify-content:center;margin-top:1.5rem"><input type="checkbox" id="consiente">Recibir recordatorios por WhatsApp</label>
+<p><a href="./">Reservar cita</a></p></main>
+<script src="qrcode.js"></script>
+<script type="module">
+import { $, esc, api, enlace } from './comun.js';
+const token = new URLSearchParams(location.search).get('t');
+try {
+  const t = await api('tarjeta', { token });
+  $('#tarjeta').innerHTML = `<h2>${esc(t.nombre)}</h2><div class="sellos">${Array.from({ length: t.total }, (_, i) => `<div class="sello ${i < t.sellos ? 'lleno' : ''}">${i < t.sellos ? '✂' : i + 1}</div>`).join('')}</div>
+    <p>${t.gratis ? `<strong>¡Tienes ${t.gratis} corte(s) gratis!</strong>` : `Te faltan ${t.total - t.sellos} para un corte gratis.`}</p>`;
+  $('#consiente').checked = t.consiente;
+  $('#consiente').onchange = e => api('consentimiento', { token, consiente: e.target.checked }).catch(err => alert(err.message));
+  if (window.qrcode) { const q = qrcode(0, 'M'); q.addData(enlace('panel.html', 'sello', token)); q.make(); $('#qr').innerHTML = q.createImgTag(6, 0); }
+} catch (e) { $('#tarjeta').textContent = e.message; }
+</script></body></html>
