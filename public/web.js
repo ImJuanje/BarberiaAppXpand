@@ -9,8 +9,8 @@ $('#tel').textContent = cfg.telefono;
 $('#tel').href = 'tel:' + cfg.telefono;
 $('#mapa').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cfg.direccion);
 $('#wa').href = whatsapp(cfg.telefono, 'Hola, quería preguntaros una cosa');
-$('#lista-resenas').innerHTML = cfg.resenas.map(r => `<div class="caja"><div class="precio">${'★'.repeat(r.nota)}</div><p>${esc(r.texto)}</p><span class="suave">${esc(r.nombre)}</span></div>`).join('');
-$('#fotos').innerHTML = (cfg.fotos.length ? cfg.fotos.map(f => `<div class="foto"><img src="${esc(f)}" alt="Trabajo de la barbería" loading="lazy"></div>`) : Array(4).fill('<div class="foto">Tu foto aquí</div>')).join('');
+$('#lista-resenas').innerHTML = cfg.resenas.map(r => `<figure class="resena"><div class="estrellas" aria-label="${r.nota} de 5">${'★'.repeat(r.nota)}</div><p>${esc(r.texto)}</p><figcaption class="persona"><span class="avatar">${esc(r.nombre[0])}</span>${esc(r.nombre)}</figcaption></figure>`).join('');
+$('#fotos').innerHTML = (cfg.fotos.length ? cfg.fotos.map(f => `<div class="foto"><img src="${esc(f)}" alt="Trabajo de la barbería" loading="lazy"></div>`) : Array(4).fill('<div class="foto hueco">Tu foto aquí</div>')).join('');
 
 const form = $('#reserva'), horas = $('#horas');
 let info = null, hora = '', pedido = 0;
@@ -31,7 +31,21 @@ horas.onclick = e => {
   hora = e.target.textContent;
   horas.querySelectorAll('button').forEach(b => b.classList.toggle('sel', b === e.target));
 };
-[form.servicioId, form.barberoId, form.fecha].forEach(c => c.onchange = cargarHoras);
+// Tira de próximos 14 días
+const tira = $('#dias');
+const marcarDia = () => tira.querySelectorAll('button').forEach(b => b.classList.toggle('sel', b.dataset.f === form.fecha.value));
+tira.innerHTML = Array.from({ length: 14 }, (_, i) => {
+  const d = new Date(); d.setDate(d.getDate() + i);
+  return `<button type="button" data-f="${d.toLocaleDateString('sv-SE')}">${d.toLocaleDateString('es-ES', { weekday: 'short' })}<strong>${d.getDate()}</strong>${d.toLocaleDateString('es-ES', { month: 'short' })}</button>`;
+}).join('');
+tira.onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  form.fecha.value = b.dataset.f; marcarDia(); cargarHoras();
+};
+marcarDia();
+[form.servicioId, form.barberoId].forEach(c => c.onchange = cargarHoras);
+form.fecha.onchange = () => { marcarDia(); cargarHoras(); };
 
 form.onsubmit = async e => {
   e.preventDefault();
@@ -58,8 +72,7 @@ $('#form-contacto').onsubmit = async e => {
 
 try {
   info = await api('info');
-  const precios = info.servicios.map(s => `<div class="caja"><h3>${esc(s.nombre)}</h3><div class="precio">${s.precio} €</div><span class="suave">${s.min} min</span></div>`);
-  $('#lista-servicios').innerHTML = precios.join('');
+  $('#lista-servicios').innerHTML = info.servicios.map(s => `<div class="linea-precio"><div><h3>${esc(s.nombre)}</h3><small>${s.min} min</small></div><i></i><strong>${s.precio} €</strong></div>`).join('');
   form.servicioId.innerHTML = info.servicios.map(s => `<option value="${esc(s.id)}">${esc(s.nombre)} · ${s.precio} €</option>`).join('');
   form.barberoId.innerHTML = info.barberos.map(b => `<option value="${esc(b.id)}">${esc(b.nombre)}</option>`).join('');
   // Enlace directo por barbero: ?barbero=alex

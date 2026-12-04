@@ -4,23 +4,30 @@
 <body>
 <header><strong class="nombre"></strong>
 <nav><a href="#servicios">Servicios</a><a href="#reservar">Reservar</a><a href="#resenas">Reseñas</a><a href="#galeria">Galería</a><a href="#contacto">Contacto</a></nav></header>
-<section class="banner"><h1 id="lema"></h1><p>Cada 10 cortes, 1 gratis.</p><a class="boton" href="#reservar">Reservar cita</a></section>
-<section id="servicios"><h2>Servicios y precios</h2><div class="rejilla" id="lista-servicios">Cargando…</div></section>
+<section class="banner"><div><h1 id="lema"></h1><p>Reserva en un minuto, sin llamadas y sin crear cuenta.</p>
+<div class="acciones"><a class="boton grande" href="#reservar">Reservar cita</a><a class="boton sec grande" href="#servicios">Ver precios</a></div></div>
+<div class="poste" aria-hidden="true"><i></i><b></b><i></i></div></section>
+<div class="cinta">Cada 10 cortes, el siguiente invita la casa</div>
+<section id="servicios"><h2>Servicios y precios</h2><div class="carta" id="lista-servicios">Cargando…</div></section>
 <section id="reservar"><h2>Reserva tu cita</h2>
 <form class="caja" id="reserva">
+  <div class="paso"><span>1</span><h3>Qué te hacemos y con quién</h3></div>
   <div class="rejilla">
     <label>Servicio<select name="servicioId" required></select></label>
     <label>Barbero<select name="barberoId" required></select></label>
-    <label>Día<input type="date" name="fecha" required></label>
   </div>
+  <div class="paso"><span>2</span><h3>Cuándo</h3></div>
+  <div class="dias" id="dias"></div>
+  <label>Otra fecha<input type="date" name="fecha" required></label>
   <div class="horas" id="horas"></div>
+  <div class="paso"><span>3</span><h3>Tus datos</h3></div>
   <div class="rejilla">
     <label>Nombre<input name="nombre" required maxlength="60" autocomplete="name"></label>
     <label>Teléfono<input name="telefono" type="tel" required autocomplete="tel"></label>
   </div>
   <label class="casilla"><input type="checkbox" required>He leído y acepto el tratamiento de mis datos para gestionar la cita.</label>
   <label class="casilla"><input type="checkbox" name="consiente">Quiero que me recordéis por WhatsApp cuándo me toca pelarme (opcional).</label>
-  <button>Confirmar reserva</button>
+  <button class="grande">Confirmar reserva</button>
   <div id="resultado" role="status"></div>
 </form></section>
 <section id="resenas"><h2>Reseñas</h2><p class="suave">Reseñas de ejemplo para la demo.</p><div class="rejilla" id="lista-resenas"></div></section>
